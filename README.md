@@ -2,8 +2,6 @@
 
 专注于 **Agent、LLM 推理引擎与模型后训练**。
 
-主要使用 `Python`、`CPP`、`CUDA`  ，喜欢在实践中理解系统设计与底层原理。
-
 ---
 
 ## 🚀 Featured Projects
