@@ -44,7 +44,8 @@
 - **训推同源**：单进程共享模型与自研训推引擎，Rollout 与训练 log probability 对齐；使用 LoRA 在 A100 上完成 SFT 与 GRPO。
 - **训练流程**：完成 SFT → GRPO 全流程；V3 使用 3200 张地图筛选出的 95 张失败地图做失败池 GRPO。
 - **最终结果**：val 486/500（97.2%），test 488/500（97.6%），L4 test 95/100；val + test 共 1000 个 episode，格式错误 0。
-Reinforcement Learning GRPO Qwen3 Agentic RL Tool Calling
+  
+`Reinforcement Learning`  `GRPO`  `Qwen3 Agentic RL` `Tool Calling`
 
 ---
 
