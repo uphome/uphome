@@ -38,13 +38,13 @@
 ### [HowToMove](https://github.com/uphome/HowToMove) — Agentic RL with GRPO
 
 **使用 GRPO 训练 Qwen3-0.6B，让模型通过工具调用完成网格迷宫中的长程寻路任务。**
-
-- **训推同源**：单进程、共享模型对象，保证 Rollout 与训练 Log Probability 一致，支持 4GB 显存设备。
-- **自研环境**：基于 MiniGrid 思路构建迷宫生成器，包含 4200 张地图数据。
-- **手写 GRPO**：不依赖 TRL / verl，实现完整训练循环，支持 LoRA 与 Full Fine-tuning。
-- **训练目标**：随机地图成功率 ≥ 80%，工具调用格式合法率 ≥ 99%。
-
-`Reinforcement Learning` `GRPO` `Qwen3` `Agentic RL` `Tool Calling`
+使用 GRPO 训练 Qwen3-0.6B，让模型通过工具调用完成 12×12 网格迷宫中的长程寻路。
+- **数据与环境**：5 个难度等级、5000 张静态地图（4000 train / 500 val / 500 test），每个 episode 最多 30 步。
+- **自研训推引擎**：手写 Qwen3 推理引擎与 GRPO 训练循环，支持 Paged KV cache、prefix KV cache、continuous batching，不依赖 vLLM / TRL / verl。
+- **训推同源**：单进程共享模型与自研训推引擎，Rollout 与训练 log probability 对齐；使用 LoRA 在 A100 上完成 SFT 与 GRPO。
+- **训练流程**：完成 SFT → GRPO 全流程；V3 使用 3200 张地图筛选出的 95 张失败地图做失败池 GRPO。
+- **最终结果**：val 486/500（97.2%），test 488/500（97.6%），L4 test 95/100；val + test 共 1000 个 episode，格式错误 0。
+Reinforcement Learning GRPO Qwen3 Agentic RL Tool Calling
 
 ---
 
